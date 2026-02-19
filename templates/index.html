@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASYM | SECURED CRYPTO CONSOLE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="scanline"></div>
+    <div class="crt-overlay"></div>
+
+    <main class="console-container">
+        <header>
+            <div class="glitch" data-text="ASYM_SECURED_SYSTEM_v3.0">ASYM_SECURED_SYSTEM_v3.0</div>
+            <div class="system-status">
+                STATUS: <span class="blink">ENCRYPTION_ACTIVE</span>
+                [PUBLIC/PRIVATE_KEYS_REQUIRED]
+            </div>
+        </header>
+
+        <section class="grid-container">
+            <!-- Encryption Section -->
+            <div class="panel encrypt-panel">
+                <h2>[ ENCRYPT_DATA ]</h2>
+                <div class="input-group">
+                    <label>PLAINTEXT_MESSAGE></label>
+                    <textarea id="encryptMsg" placeholder="Enter sensitive intelligence..."
+                        autocomplete="off"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>PUBLIC_KEY></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="encryptMasterKey" placeholder="Set master key (optional)..."
+                            autocomplete="new-password">
+                        <button type="button" class="toggle-password"
+                            onclick="togglePassword('encryptMasterKey', this)">[ VIEW ]</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>AUTO_DESTRUCT_TTL (MIN)></label>
+                    <input type="number" id="encryptTTL" value="60" min="1">
+                </div>
+                <button onclick="handleEncrypt()">RUN_ENCRYPTION_SEQUENCE</button>
+                <div id="encryptOutput" class="terminal-output"></div>
+            </div>
+
+            <!-- Decryption Section -->
+            <div class="panel decrypt-panel">
+                <h2>[ DECRYPT_DATA ]</h2>
+                <div class="input-group">
+                    <label>MESSAGE_ID></label>
+                    <input type="text" id="decryptId" placeholder="UUID-XXXX-XXXX..." autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>ENCRYPTED_TEXT></label>
+                    <textarea id="decryptBlob" placeholder="Paste the encrypted code here..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>RAW_PRIVATE_KEY_PEM></label>
+                    <textarea id="decryptPrivateKey"
+                        placeholder="Paste the RSA PRIVATE KEY from private.json here..."></textarea>
+                </div>
+                <button onclick="handleDecrypt()">INIT_DECRYPTION_PROTOCOL</button>
+                <div id="decryptOutput" class="terminal-output"></div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-item">[ UPTIME_SESSION: {{ range(100, 999)|random }}ms ]</div>
+                <div class="footer-item operator">AUTHORIZED_OPERATOR: <span class="name-glitch">SARIF TACHAMO</span>
+                </div>
+                <div class="footer-item">[ PROTOCOL: AES-256/RSA-2048 ]</div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Encryption Output Modal -->
+    <div id="encryptModal" class="modal-overlay">
+        <div class="modal-content panel">
+            <div class="modal-header">
+                <h2>[ ENCRYPTION_SUCCESSFUL ]</h2>
+                <button class="close-modal" onclick="closeModal()">[ CLOSE ]</button>
+            </div>
+            <div id="modalBody" class="terminal-output"></div>
+            <div class="modal-footer">
+                <span class="blink">!_SENSITIVE_DATA_EXPOSED_!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
